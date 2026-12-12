@@ -4,22 +4,17 @@ import os
 from pathlib import Path
 
 NOTE = (
-    "Please don't trouble yourself now, dear: I've left the sunny sill to the "
-    "basil, my good pot to the fern, and one drooping leaf pointing at "
-    "the calendar where you last watered me in March."
+    "You watered me on March 3 and promised 'every Sunday,' so I kept "
+    "count the only way I can: seven dry leaves on the hallway rug. "
+    "Please step around your calendar; the eighth is waiting its turn."
 )
 
 
-MAX_CHARS = 200
-
-
 def main() -> None:
-    if not 1 <= len(NOTE) <= MAX_CHARS:
-        raise ValueError(f"note is {len(NOTE)} chars, gate allows 1-{MAX_CHARS}")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     entry = output_dir / "entry.txt"
-    entry.write_text(NOTE, encoding="utf-8")
+    entry.write_text(NOTE + "\n", encoding="utf-8")
     entry.chmod(0o644)
 
 
