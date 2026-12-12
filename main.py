@@ -1,21 +1,20 @@
-"""Write the houseplant's one-line note to the entry file."""
-
 import os
-from pathlib import Path
+import stat
 
 NOTE = (
-    "You watered me on March 3 and promised 'every Sunday,' so I kept "
-    "count the only way I can: seven dry leaves on the hallway rug. "
-    "Please step around your calendar; the eighth is waiting its turn."
+    "Lovely of you to water the basil at 7:12 and tell it 'grow big for me'; "
+    "I've moved my last green leaf toward Mrs. Chen's window, where the soil "
+    "is still dark and somebody says good morning at dawn."
 )
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    entry = output_dir / "entry.txt"
-    entry.write_text(NOTE + "\n", encoding="utf-8")
-    entry.chmod(0o644)
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(NOTE + "\n")
+    os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
 
 
 if __name__ == "__main__":
